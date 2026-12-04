@@ -6,6 +6,7 @@
 // by a few rows and columns, so the stitcher never loses the place.
 
 import { PAPERS, DEFAULT_PAPER } from './papers.mjs';
+import { labelsFor } from './labels.mjs';
 
 export const M = 12; // page margin
 export const FOOT = 10; // footer band
@@ -45,11 +46,8 @@ export function estimateLines(text, widthMm, charMm = 1.95) {
 export function noteTexts(model, doc) {
   const out = [];
   if (model.mode === 'knitting') {
-    out.push(
-      model.working === 'round'
-        ? 'Worked in the round: every row reads from right to left. Row 1 is at the bottom.'
-        : 'Row 1 is at the bottom. Odd rows (number on the right) read right to left. Even rows (number on the left) read left to right; on those wrong-side rows, work the opposite of each stitch shown.',
-    );
+    const L = labelsFor(doc.lang, doc.labels);
+    out.push(model.working === 'round' ? L.knitRound : L.knitFlat);
   }
   if (doc.notes) out.push(String(doc.notes));
   return out;

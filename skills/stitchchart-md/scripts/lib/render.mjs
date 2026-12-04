@@ -6,6 +6,7 @@ import { esc, langDir, notesToHtml } from './text.mjs';
 import { PAPERS, DEFAULT_PAPER } from './papers.mjs';
 import { THEMES, THEME_IDS, DEFAULT_THEME } from '../themes/index.mjs';
 import { buildModel } from './pattern.mjs';
+import { labelsFor, fill } from './labels.mjs';
 import {
   planPattern, M, FOOT, GAP, KEY_TITLE, KEY_ROW, KEY_TOTAL, SIDE_KEY_W, LEG_TITLE, LEG_ROW,
   keyColumns, legendColumns, keyHeight, notesHeight, legendHeight, letters,
@@ -101,19 +102,21 @@ function fontLink(themes) {
 }
 
 const num = (n) => n.toLocaleString('en-US');
-const kindName = (model) => (model.mode === 'knitting' ? 'Knitting chart' : 'Cross-stitch chart');
+const kindName = (model, L) => (model.mode === 'knitting' ? L.knitting : L.crossStitch);
+const colourCount = (n, L) => fill(n === 1 ? L.colour1 : L.colourN, { n: num(n) });
 
-function metaLine(model, doc) {
-  const parts = [kindName(model), `${model.cols} × ${model.rows} stitches`, `${model.used.length} colour${model.used.length === 1 ? '' : 's'}`, `${num(model.total)} stitches in all`];
+function metaLine(model, doc, L) {
+  const parts = [kindName(model, L), fill(L.size, { cols: model.cols, rows: model.rows }), colourCount(model.used.length, L), fill(L.stitchesInAll, { n: num(model.total) })];
   if (doc.fabric) parts.push(doc.fabric);
   return parts.map(esc).join('<i> · </i>');
 }
 
-function range(a, b) {
-  return a === b ? String(a) : `${Math.min(a, b)} to ${Math.max(a, b)}`;
+function range(a, b, L) {
+  return a === b ? String(a) : fill(L.range, { a: Math.min(a, b), b: Math.max(a, b) });
 }
 
 function keyBlock(model, theme, doc, plan, widthMm, side = false) {
+  const L = labelsFor(doc.lang, doc.labels);
   const n = model.used.length;
   const kc = side ? 1 : keyColumns(widthMm);
   const notes = plan.notes;
@@ -126,15 +129,15 @@ function keyBlock(model, theme, doc, plan, widthMm, side = false) {
     })
     .join('');
   const noteHtml = notes.length ? `<div class="notes">${notes.map((t) => notesToHtml(t)).join('')}</div>` : '';
-  return `<section class="key fit" style="--kc:${kc};width:${widthMm}mm;height:${h}mm" aria-label="Key">
-<div class="key-head"><h2 class="key-title">Key</h2><p class="key-sub">${esc(num(model.used.length))} colour${n === 1 ? '' : 's'} · stitches per colour</p></div>
+  return `<section class="key fit" style="--kc:${kc};width:${widthMm}mm;height:${h}mm" aria-label="${esc(L.key)}">
+<div class="key-head"><h2 class="key-title">${esc(L.key)}</h2><p class="key-sub">${esc(colourCount(n, L))} · ${esc(L.perColour)}</p></div>
 <ul class="key-grid">${rows}</ul>
-<p class="key-total"><span>Total</span><b>${num(model.total)}</b></p>
+<p class="key-total"><span>${esc(L.total)}</span><b>${num(model.total)}</b></p>
 ${noteHtml}
 </section>`;
 }
 
-function legend(model, theme, win, plan) {
+function legend(model, theme, win, plan, L) {
   const present = new Set();
   for (let j = 0; j < win.h; j++) for (let i = 0; i < win.w; i++) present.add(model.cells[win.y0 + j][win.x0 + i]);
   const list = model.used.filter((e) => present.has(e.id));
@@ -142,20 +145,21 @@ function legend(model, theme, win, plan) {
   const items = list
     .map((e) => `<li>${swatch(e, theme.fills, 4.2)}<span dir="auto">${esc(e.name)} <small>${esc(e.code)}</small></span></li>`)
     .join('');
-  return `<div class="legend" style="--lc:${lc};width:${plan.bodyW}mm;height:${plan.legH}mm"><p class="legend-title">Colours on this part</p><ul>${items}</ul></div>`;
+  return `<div class="legend" style="--lc:${lc};width:${plan.bodyW}mm;height:${plan.legH}mm"><p class="legend-title">${esc(L.legendTitle)}</p><ul>${items}</ul></div>`;
 }
 
 function head(model, doc, plan, page, index) {
+  const L = labelsFor(doc.lang, doc.labels);
   const first = page.head > 20;
   const loc = page.kind === 'chart' ? locatorSvg(plan, page) : '';
   let titles;
   if (first) {
-    titles = `${doc.kicker ? `<p class="kicker" dir="auto">${esc(doc.kicker)}</p>` : ''}<h1 class="title" dir="auto">${esc(doc.title)}</h1><p class="meta">${metaLine(model, doc)}</p>`;
+    titles = `${doc.kicker ? `<p class="kicker" dir="auto">${esc(doc.kicker)}</p>` : ''}<h1 class="title" dir="auto">${esc(doc.title)}</h1><p class="meta">${metaLine(model, doc, L)}</p>`;
   } else {
     const sub =
       page.kind === 'chart'
-        ? `Part ${esc(page.label)} of ${letters(plan.xs.length - 1)}${plan.ys.length}<i> · </i>rows ${range(rowNumber(model, page.y0), rowNumber(model, page.y0 + page.h - 1))}<i> · </i>stitches ${range(colNumber(model, page.x0), colNumber(model, page.x0 + page.w - 1))}`
-        : `${esc(kindName(model))}<i> · </i>key`;
+        ? `${esc(fill(L.part, { label: page.label, total: `${letters(plan.xs.length - 1)}${plan.ys.length}` }))}<i> · </i>${esc(fill(L.rows, { range: range(rowNumber(model, page.y0), rowNumber(model, page.y0 + page.h - 1), L) }))}<i> · </i>${esc(fill(L.stitches, { range: range(colNumber(model, page.x0), colNumber(model, page.x0 + page.w - 1), L) }))}`
+        : `${esc(kindName(model, L))}<i> · </i>${esc(L.keyShort)}`;
     titles = `<p class="title" dir="auto">${esc(doc.title)}</p><p class="meta">${sub}</p>`;
   }
   return `<header class="sh-head${first ? '' : ' compact'}"><div class="sh-titles fit">${titles}</div>${loc}</header>`;
@@ -175,26 +179,31 @@ function body(model, theme, doc, plan, page) {
     const capH = 12;
     const mapH = page.mapH - capH - 4;
     const map = overviewSvg(model, plan, { maxW: plan.bodyW, maxH: Math.max(20, mapH), fills });
-    const cap = `${plan.pages.filter((p) => p.kind === 'chart').length} parts. Each part repeats ${plan.overlap} row${plan.overlap === 1 ? '' : 's'} and column${plan.overlap === 1 ? '' : 's'} of its neighbour; the repeat is shaded.`;
+    const L = labelsFor(doc.lang, doc.labels);
+    const cap = fill(L.mapCaption, {
+      parts: plan.pages.filter((p) => p.kind === 'chart').length,
+      overlap: fill(plan.overlap === 1 ? L.overlap1 : L.overlapN, { n: plan.overlap }),
+    });
     return `<div class="sh-body place-cover"><div class="map">${map}<p class="map-caption">${esc(cap)}</p></div>${page.withKey ? keyBlock(model, theme, doc, plan, plan.bodyW) : ''}</div>`;
   }
   if (page.kind === 'key') {
     return `<div class="sh-body place-key">${keyBlock(model, theme, doc, plan, plan.bodyW)}</div>`;
   }
   const win = { x0: page.x0, y0: page.y0, w: page.w, h: page.h, ovX: page.ovX, ovY: page.ovY };
-  return `<div class="sh-body place-chart"><div class="chart-wrap">${chartSvg(model, win, { cell: plan.cell, fills })}</div>${legend(model, theme, win, plan)}</div>`;
+  return `<div class="sh-body place-chart"><div class="chart-wrap">${chartSvg(model, win, { cell: plan.cell, fills })}</div>${legend(model, theme, win, plan, labelsFor(doc.lang, doc.labels))}</div>`;
 }
 
 function sheets(doc, model, theme, plan) {
   const { paper } = plan;
   const total = plan.pages.length;
+  const L = labelsFor(doc.lang, doc.labels);
   return plan.pages
     .map((page, i) => {
       const foot = doc.footer ? `<span class="foot-note" dir="auto">${esc(doc.footer)}</span>` : '<span class="foot-note"></span>';
       return `<section class="sheet theme-${theme.id} kind-${page.kind}" style="--w:${paper.w}mm;--h:${paper.h}mm;--m:${M}mm;--hd:${page.head}mm" data-page="${i + 1}">
 ${head(model, doc, plan, page, i)}
 ${body(model, theme, doc, plan, page)}
-<footer class="sh-foot">${foot}<span class="foot-page">${total > 1 ? `Page ${i + 1} of ${total}` : ''}</span></footer>
+<footer class="sh-foot">${foot}<span class="foot-page">${total > 1 ? esc(fill(L.page, { n: i + 1, total })) : ''}</span></footer>
 </section>`;
     })
     .join('\n');
@@ -249,8 +258,9 @@ export function renderPreview(doc, { themes = THEME_IDS, paper, webfonts = true 
   const model = buildModel(doc);
   const plan = planPattern(model, doc, paper || doc.paper || DEFAULT_PAPER);
   const first = { ...plan, pages: plan.pages.slice(0, 1) };
+  const L = labelsFor(doc.lang, doc.labels);
   const main = list
-    .map((t) => `<figure class="preview"><div class="pv" style="--w:${p.w}mm;--h:${p.h}mm">${sheets(doc, model, t, first).replace('Page 1 of 1', 'Page 1')}</div><figcaption>${esc(t.id)} <span>· ${esc(t.label)}</span></figcaption></figure>`)
+    .map((t) => `<figure class="preview"><div class="pv" style="--w:${p.w}mm;--h:${p.h}mm">${sheets(doc, model, t, first).replace(esc(fill(L.page, { n: 1, total: 1 })), esc(fill(L.pageOnly, { n: 1 })))}</div><figcaption>${esc(t.id)} <span>· ${esc(t.label)}</span></figcaption></figure>`)
     .join('\n');
   return page({ doc, themes: list, paper: p, main, model, webfonts, previews: true });
 }
