@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stitchchart MD social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&amp;family=IBM+Plex+Mono:wght@600&amp;family=Hanken+Grotesk:wght@600;700&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background-color: #111a35; color: #fff; position: relative; font-family: "Hanken Grotesk", system-ui, sans-serif;
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+    background-size: 32px 32px, 32px 32px, 320px 320px, 320px 320px;
+  }
+  .copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 24px; z-index: 3; }
+  .name { display: flex; align-items: center; gap: 14px; font: 600 24px/1 "IBM Plex Mono", ui-monospace, monospace; color: #f2b233; letter-spacing: .06em; text-transform: uppercase; }
+  .name::before { content: ""; width: 46px; height: 5px; background: repeating-linear-gradient(90deg, #e5395f 0 12px, transparent 12px 20px); }
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 96px; line-height: .98; letter-spacing: -.025em; }
+  h1 span { font-style: italic; font-weight: 500; }
+  p { font-size: 31px; line-height: 1.3; color: #c6d0ea; max-width: 570px; font-weight: 600; }
+  .tags { font: 600 20px/1 "IBM Plex Mono", ui-monospace, monospace; display: flex; gap: 14px; margin-top: 6px; }
+  .tags span { border: 2px dashed #e5395f; padding: 9px 13px; border-radius: 8px; color: #fff; }
+  .sheet { position: absolute; width: 300px; background: #fff; border-radius: 3px; box-shadow: 0 3px 6px rgba(0,0,0,.3), 0 34px 60px rgba(0,0,0,.5); }
+  .a { right: 345px; top: 70px; transform: rotate(-7deg); }
+  .b { right: 40px; top: 20px; transform: rotate(6deg); }
+  .c { right: 175px; top: 170px; transform: rotate(-1.5deg); z-index: 2; box-shadow: 0 3px 6px rgba(0,0,0,.3), 0 40px 80px rgba(229,57,95,.35); }
+  .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: repeating-linear-gradient(90deg, #e5395f 0 22px, transparent 22px 34px); z-index: 4; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">stitchchart-md</div>
+    <h1>Stitchchart <span>MD</span></h1>
+    <p>Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <img class="sheet a" src="../../site/shots/theme-pixel.jpg" alt="">
+  <img class="sheet b" src="../../site/shots/theme-nordic.jpg" alt="">
+  <img class="sheet c" src="../../site/shots/theme-sampler.jpg" alt="">
+  <div class="rule"></div>
+</body>
+</html>

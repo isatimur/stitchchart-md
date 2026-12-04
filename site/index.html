@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitchchart MD · Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart.</title>
+<meta name="description" content="Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart. An open-source agent skill and zero-dependency Node CLI with five print themes.">
+<link rel="canonical" href="https://isatimur.github.io/stitchchart-md/">
+<meta name="theme-color" content="#111a35">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stitchchart MD">
+<meta property="og:description" content="Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart.">
+<meta property="og:url" content="https://isatimur.github.io/stitchchart-md/">
+<meta property="og:image" content="https://isatimur.github.io/stitchchart-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Stitchchart MD: three printed stitch charts in the sampler, pixel and nordic themes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="Stitchchart MD home"><img src="favicon.svg" width="34" height="34" alt="">Stitchchart <span>MD</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/stitchchart-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Open-source agent skill · cross-stitch and knitting</p>
+        <h1 id="hero-title">Turn a pixel grid or text pattern into a printable <em>cross-stitch or knitting chart.</em></h1>
+        <p class="lede">Tell your coding agent what you want to stitch or knit. It writes a small pattern file, checks it, and makes a chart you can print: symbols, colours, numbers, a key and stitch counts.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="#examples">See the examples</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/stitchchart-md</code></p>
+        <ul class="hero-facts">
+          <li>5 print themes</li>
+          <li>Cross-stitch and knitting</li>
+          <li>No dependencies</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-a" href="examples/strawberry-sampler-pixel.html"><img src="shots/theme-pixel.jpg" width="1191" height="1685" alt="The strawberry chart in the pixel theme: neon grid lines on a dark page."></a>
+        <a class="sheet sheet-b" href="examples/strawberry-sampler-nordic.html"><img src="shots/theme-nordic.jpg" width="1191" height="1685" alt="The strawberry chart in the Nordic theme: white page, hairline grid, light type."></a>
+        <a class="sheet sheet-c" href="examples/strawberry-sampler-sampler.html"><img src="shots/theme-sampler.jpg" width="1191" height="1685" alt="The strawberry chart in the sampler theme: linen page with a border of tiny cross stitches."></a>
+      </div>
+    </div>
+  </section>
+  <div class="hem" aria-hidden="true"></div>
+
+  <section aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What is on the page</p>
+        <h2 id="what-title">Everything a stitcher looks for, on one chart.</h2>
+      </div>
+      <ul class="facts">
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="28" height="28" rx="3"/><circle cx="17" cy="17" r="6.5" fill="currentColor" stroke="none"/></svg>
+          <b>A symbol and a colour in every cell.</b>
+          <p>Each colour has its own shape, so the chart still reads on a black-and-white printer.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11h28M3 23h28M11 3v28M23 3v28" stroke-width="1.4" opacity=".45"/><path d="M3 17h28M17 3v28" stroke-width="3.4"/></svg>
+          <b>A bold line every ten stitches.</b>
+          <p>Count in tens, not ones. The bold lines follow the chart, so they stay true on every page.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><text x="2" y="14" font-size="12" font-family="monospace" font-weight="700">10</text><text x="14" y="30" font-size="12" font-family="monospace" font-weight="700">20</text></svg>
+          <b>Numbers on every side.</b>
+          <p>Cross-stitch counts from the top left. Knitting numbers each row from the bottom.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M17 3l5 8h-10zM17 31l5-8h-10zM3 17l8-5v10zM31 17l-8-5v10z"/></svg>
+          <b>Centre arrows.</b>
+          <p>Find the middle of the cloth in a second, and start from there.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><rect x="3" y="23" width="6" height="6" rx="1"/><path d="M14 8h17M14 17h17M14 26h12"/></svg>
+          <b>A key with stitch counts.</b>
+          <p>The colour name, your own code, and how many stitches use it. No brand numbers.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="17" height="22" rx="2"/><rect x="14" y="9" width="17" height="22" rx="2" fill="#f7f9fc"/></svg>
+          <b>Pages that overlap.</b>
+          <p>Big charts split into parts. Each part repeats a few rows and columns of its neighbour.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 10H6m6-6L6 10l6 6M4 24h24m-6-6l6 6-6 6"/></svg>
+          <b>Knitting mode.</b>
+          <p>Odd rows read right to left. Knit, purl, yarn over and decreases have their own symbols.</p>
+        </li>
+        <li>
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l8 8L29 8"/></svg>
+          <b>A check before it prints.</b>
+          <p>Every character in the grid must be in the key. A mistake comes with its row and column.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Three steps from idea to paper.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Describe the pattern</h3>
+          <p>Give your agent a text grid: each character is one stitch. Or give it a small PNG or PPM: one pixel is one stitch.</p>
+          <pre class="snippet"><code>"grid": [
+  "K/O/O/O/O/O/O/O/O/O",
+  "KKKKKPPPKKKPPPKKKKK"
+],
+"key": {
+  "K": { "name": "Knit", "color": "#e8a4b4", "stitch": "knit" },
+  "P": { "name": "Purl", "color": "#e8a4b4", "stitch": "purl" }
+}</code></pre>
+        </li>
+        <li>
+          <h3>Check every character</h3>
+          <p>The check finds a grid character that is missing from the key. It tells you the row and the column.</p>
+          <pre class="snippet"><code><span class="bad">error: pattern.json: 1 problem
+  - grid row 3, column 7: "x" is not in the key (4 cells). Add it to "key" or fix the grid</span></code></pre>
+        </li>
+        <li>
+          <h3>Pick a theme and print</h3>
+          <p>Your agent shows the first sheet in every theme, side by side. You pick one. Print the HTML file on A4 or US Letter.</p>
+          <pre class="snippet"><code>npx github:isatimur/stitchchart-md render pattern.json --theme sampler
+<span class="ok">wrote pattern.html: theme sampler, paper A4, 1 page, cells 4.5 mm</span></code></pre>
+        </li>
+      </ol>
+      <p class="ask">“Make a cross-stitch chart from this 32 by 32 pixel heart. Use six colours and print it on A4.”</p>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Five themes</p>
+        <h2 id="themes-title">One pattern, five ways to print it.</h2>
+        <p class="section-lede">Every image on this page is real output from the engine. Open one to see the whole chart.</p>
+      </div>
+      <ul class="themes">
+        <li><figure>
+          <a class="shot" href="examples/strawberry-sampler-sampler.html"><img src="shots/theme-sampler.jpg" width="1191" height="1685" loading="lazy" alt="Sampler theme: linen page, indigo ink, a ring of tiny cross stitches around the edge."></a>
+          <figcaption><b>Heirloom sampler</b>Woven linen, indigo ink and a ring of tiny cross stitches.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a class="shot" href="examples/strawberry-sampler-nordic.html"><img src="shots/theme-nordic.jpg" width="1191" height="1685" loading="lazy" alt="Nordic theme: white page, hairline grid, pine green accent and light geometric type."></a>
+          <figcaption><b>Nordic minimal</b>Hairline grid, one pine green, light type and plenty of air.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a class="shot" href="examples/strawberry-sampler-contrast.html"><img src="shots/theme-contrast.jpg" width="1191" height="1685" loading="lazy" alt="Contrast theme: black symbols only on white, thick lines and large numbers."></a>
+          <figcaption><b>High contrast</b>No colour fills. Bold symbols, thick lines, large numbers.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a class="shot" href="examples/strawberry-sampler-pixel.html"><img src="shots/theme-pixel.jpg" width="1191" height="1685" loading="lazy" alt="Pixel theme: dark page with glowing cyan and magenta lines and arcade type."></a>
+          <figcaption><b>Neon pixel art</b>A dark page with glowing lines. Bright colours pop.</figcaption>
+        </figure></li>
+        <li><figure>
+          <a class="shot" href="examples/strawberry-sampler-booklet.html"><img src="shots/theme-booklet.jpg" width="1191" height="1685" loading="lazy" alt="Booklet theme: mint paper, a fat headline and a halftone band, printed in two inks."></a>
+          <figcaption><b>Vintage booklet</b>A 1950s leaflet in two inks on mint paper.</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Examples</p>
+        <h2 id="examples-title">Seven invented patterns to try.</h2>
+        <p class="section-lede">Each one is a small JSON file in the repository. The shop and the club are made up.</p>
+      </div>
+      <ul class="examples">
+        <li class="example"><a href="examples/strawberry-sampler-sampler.html"><span class="thumb"><img src="shots/ex-strawberry-sampler.jpg" width="1191" height="1685" loading="lazy" alt="Strawberry sampler chart: a red berry with green leaves inside a blue cross-stitch frame."></span><h3>Strawberry sampler</h3><p>Cross-stitch · 31 × 35 · 7 colours</p></a></li>
+        <li class="example"><a href="examples/alphabet-border-booklet.html"><span class="thumb"><img src="shots/ex-alphabet-border.jpg" width="1191" height="1685" loading="lazy" alt="Alphabet border chart: the letters A to L in two rows, framed by a green and gold border."></span><h3>Alphabet border</h3><p>Cross-stitch · 43 × 25 · 4 colours</p></a></li>
+        <li class="example"><a href="examples/pixel-rocket-pixel.html"><span class="thumb"><img src="shots/ex-pixel-rocket.jpg" width="1191" height="1685" loading="lazy" alt="Pixel rocket chart: a red and white rocket with a round window, flying through stars."></span><h3>Pixel rocket</h3><p>Cross-stitch · 25 × 35 · 12 colours</p></a></li>
+        <li class="example"><a href="examples/fair-isle-band-nordic.html"><span class="thumb"><img src="shots/ex-fair-isle-band.jpg" width="1191" height="1685" loading="lazy" alt="Fair Isle band chart: a row of oatmeal and red diamond stars on midnight blue, with border rows."></span><h3>Fair Isle star band</h3><p>Knitting, in the round · 48 × 19 · 5 colours</p></a></li>
+        <li class="example"><a href="examples/kanji-wa-sampler.html"><span class="thumb"><img src="shots/ex-kanji-wa.jpg" width="1191" height="1685" loading="lazy" alt="Kanji chart: the character 和 in white on indigo, with a pink dotted border."></span><h3>和 · Harmony</h3><p>Cross-stitch · 40 × 40 · Japanese text</p></a></li>
+        <li class="example"><a href="examples/purl-heart-booklet.html"><span class="thumb"><img src="shots/ex-purl-heart.jpg" width="1191" height="1685" loading="lazy" alt="Purl heart chart: a heart of purl dots on a knit ground, with eyelet rows at the top and bottom."></span><h3>Purl heart swatch</h3><p>Knitting, flat · 19 × 17 · knit, purl, yarn over</p></a></li>
+        <li class="example"><a href="examples/quilt-stars-nordic.html"><span class="thumb"><img src="shots/ex-quilt-stars.jpg" width="1191" height="1685" loading="lazy" alt="Star quilt chart, cover page: a map of the whole chart split into four labelled parts."></span><h3>Star quilt sampler</h3><p>Cross-stitch · 60 × 70 · 5 pages with overlap</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Install</p>
+        <h2 id="install-title">Add it to your agent in one line.</h2>
+      </div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <p>Add the marketplace, then the plugin.</p>
+          <pre><code>/plugin marketplace add isatimur/stitchchart-md
+/plugin install stitchchart-md@stitchchart-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <p>Works with Cursor, Codex and more.</p>
+          <pre><code>npx skills add isatimur/stitchchart-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <p>Run it straight from GitHub.</p>
+          <pre><code>npx github:isatimur/stitchchart-md render pattern.json --out chart.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><img src="favicon.svg" width="34" height="34" alt="">Stitchchart <span>MD</span></p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/stitchchart-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

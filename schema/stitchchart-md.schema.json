@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/stitchchart-md/main/schema/stitchchart-md.schema.json",
+  "title": "Stitchchart MD pattern",
+  "description": "One pattern: a grid of characters and a key that maps each character to a colour. Rendered to a printable cross-stitch or knitting chart.",
+  "type": "object",
+  "required": ["title", "grid", "key"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The name of the pattern." },
+    "kicker": { "type": "string", "maxLength": 60, "description": "A short label above the title, such as a shop or a series." },
+    "mode": { "enum": ["cross-stitch", "knitting"], "default": "cross-stitch" },
+    "working": { "enum": ["flat", "round"], "default": "flat", "description": "Knitting only. Flat: odd rows read right to left, even rows left to right. Round: every row reads right to left." },
+    "grid": {
+      "oneOf": [
+        { "type": "string", "minLength": 1, "description": "One row per line. Every row has the same length." },
+        { "type": "array", "minItems": 1, "maxItems": 300, "items": { "type": "string", "minLength": 1 }, "description": "One string per row. Every row has the same length." }
+      ],
+      "description": "The chart as text. Each character is one stitch. At most 300 by 300."
+    },
+    "key": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 48,
+      "propertyNames": { "minLength": 1, "maxLength": 1 },
+      "description": "Maps each grid character to its colour. Every character in the grid must be here.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "A plain colour name, such as Sky blue." },
+          "code": { "type": "string", "maxLength": 12, "description": "Your own code for the floss or yarn. Left out: C01, C02 and so on." },
+          "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", "description": "Hex colour such as #3a6ea5." },
+          "symbol": { "type": "string", "minLength": 1, "description": "A shape name (disc, cross, ring, square, up, plus, diamond, down, frame, star, slash, backslash, dash, bar, chevron, half, hash, bowtie, dot) or one character. Left out: chosen for you." },
+          "stitch": { "enum": ["knit", "purl", "yo", "k2tog", "ssk"], "description": "Knitting only. Sets the stitch symbol." },
+          "blank": { "type": "boolean", "description": "True for cells with no stitch. They show the fabric and are not counted." }
+        }
+      }
+    },
+    "fabric": { "type": "string", "maxLength": 60, "description": "Fabric or yarn note, shown under the title. Example: 14-count Aida." },
+    "notes": { "type": "string", "maxLength": 600, "description": "Short stitching notes, shown under the key. A blank line starts a paragraph." },
+    "overlap": { "type": "integer", "minimum": 0, "maximum": 10, "default": 2, "description": "Rows and columns that repeat on the next page of a large chart." },
+    "cell": { "type": "number", "minimum": 2.5, "maximum": 8, "description": "Cell size in millimetres. Left out: the largest size that fits one page, or 4.5 mm over several pages." },
+    "footer": { "type": "string", "maxLength": 120, "description": "One line at the foot of each page." },
+    "theme": { "enum": ["sampler", "nordic", "contrast", "pixel", "booklet"], "default": "sampler" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/stitchchart-md/main/schema/stitchchart-md.schema.json",
+  "title": "Purl heart swatch",
+  "kicker": "Stocking stitch practice",
+  "mode": "knitting",
+  "working": "flat",
+  "fabric": "One colour, 19 stitches, 17 rows",
+  "notes": "The heart is purl on a knit ground. The two eyelet rows (rows 1 and 17) are slash and ring pairs: knit two together, then yarn over.",
+  "footer": "Example pattern · invented for this project",
+  "theme": "booklet",
+  "paper": "a4",
+  "lang": "en",
+  "grid": [
+    "K/O/O/O/O/O/O/O/O/O",
+    "KKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKK",
+    "KKKKKPPPKKKPPPKKKKK",
+    "KKKKPPPPPKPPPPPKKKK",
+    "KKKPPPPPPPPPPPPPKKK",
+    "KKKPPPPPPPPPPPPPKKK",
+    "KKKPPPPPPPPPPPPPKKK",
+    "KKKKPPPPPPPPPPPKKKK",
+    "KKKKKPPPPPPPPPKKKKK",
+    "KKKKKKPPPPPPPKKKKKK",
+    "KKKKKKKPPPPPKKKKKKK",
+    "KKKKKKKKPPPKKKKKKKK",
+    "KKKKKKKKKPKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKK",
+    "K/O/O/O/O/O/O/O/O/O"
+  ],
+  "key": {
+    "K": {"name":"Knit","code":"S1","color":"#e8a4b4","stitch":"knit"},
+    "P": {"name":"Purl","code":"S2","color":"#e8a4b4","stitch":"purl"},
+    "/": {"name":"Knit two together","code":"S3","color":"#e8a4b4","stitch":"k2tog"},
+    "O": {"name":"Yarn over","code":"S4","color":"#e8a4b4","stitch":"yo"}
+  }
+}

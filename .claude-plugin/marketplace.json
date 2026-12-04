@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "stitchchart-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart. Install via /plugin marketplace add isatimur/stitchchart-md or npx skills add isatimur/stitchchart-md.",
+  "plugins": [
+    {
+      "name": "stitchchart-md",
+      "source": "./",
+      "description": "stitchchart-md skill: image or grid → pattern JSON → validate → theme previews → print-ready stitch chart.",
+      "homepage": "https://isatimur.github.io/stitchchart-md/",
+      "license": "MIT",
+      "keywords": ["cross-stitch", "knitting", "pattern", "chart", "agent-skill"]
+    }
+  ]
+}

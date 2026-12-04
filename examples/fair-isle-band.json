@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/stitchchart-md/main/schema/stitchchart-md.schema.json",
+  "title": "Fair Isle star band",
+  "kicker": "Hat and cuff motif",
+  "mode": "knitting",
+  "working": "round",
+  "fabric": "Worked in the round, two colours per round",
+  "notes": "The star repeats every 12 stitches. Carry the unused yarn loosely across the back and catch it every 5 stitches.",
+  "footer": "Example pattern · invented for this project",
+  "theme": "nordic",
+  "paper": "a4",
+  "lang": "en",
+  "grid": [
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "CNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCN",
+    "TNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNN",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "NNNNNCNNNNNNNNNNNCNNNNNNNNNNNCNNNNNNNNNNNCNNNNNN",
+    "NNNNCCCNNNNNNNNNCCCNNNNNNNNNCCCNNNNNNNNNCCCNNNNN",
+    "NNNCCRCCNNNNNNNCCRCCNNNNNNNCCRCCNNNNNNNCCRCCNNNN",
+    "NNCCRRRCCNNNNNCCRRRCCNNNNNCCRRRCCNNNNNCCRRRCCNNN",
+    "NCCRRYRRCCNNNCCRRYRRCCNNNCCRRYRRCCNNNCCRRYRRCCNN",
+    "CCRRYYYRRCCNCCRRYYYRRCCNCCRRYYYRRCCNCCRRYYYRRCCN",
+    "NCCRRYRRCCNNNCCRRYRRCCNNNCCRRYRRCCNNNCCRRYRRCCNN",
+    "NNCCRRRCCNNNNNCCRRRCCNNNNNCCRRRCCNNNNNCCRRRCCNNN",
+    "NNNCCRCCNNNNNNNCCRCCNNNNNNNCCRCCNNNNNNNCCRCCNNNN",
+    "NNNNCCCNNNNNNNNNCCCNNNNNNNNNCCCNNNNNNNNNCCCNNNNN",
+    "NNNNNCNNNNNNNNNNNCNNNNNNNNNNNCNNNNNNNNNNNCNNNNNN",
+    "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "NNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNTNNT",
+    "NCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNCNC",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+  ],
+  "key": {
+    "N": {"name":"Midnight wool","code":"Y01","color":"#24305e"},
+    "C": {"name":"Oatmeal wool","code":"Y02","color":"#efe6cf"},
+    "R": {"name":"Crimson wool","code":"Y03","color":"#b02e3a"},
+    "Y": {"name":"Gold wool","code":"Y04","color":"#e3ad2c"},
+    "T": {"name":"Teal wool","code":"Y05","color":"#2f8f8b"}
+  }
+}

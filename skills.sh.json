@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Stitchchart MD",
+      "description": "Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart.",
+      "skills": ["stitchchart-md"]
+    }
+  ]
+}
