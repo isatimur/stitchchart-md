@@ -17,7 +17,8 @@ One pattern is one JSON object. The JSON Schema is in [../schema.json](../schema
 | `footer` | no | text | 120 characters | One line at the foot of each page. |
 | `theme` | no | see [themes.md](themes.md) | | Default `sampler`. |
 | `paper` | no | `a4` or `letter` | | Default `a4`. Portrait. |
-| `lang` | no | language tag | | Default `en`. `ar`, `he`, `fa` and `ur` set the page right to left. The chart grid stays left to right. |
+| `lang` | no | language tag | | Default `en`. `ar`, `he`, `fa` and `ur` set the page right to left. The chart grid stays left to right. The engine's own words (Key, Page 1 of 5, Total) follow `lang` for `en`, `fr`, `de`, `es`, `pt` and `ja`; other languages show English. |
+| `labels` | no | object of text | | Override single engine words, for example `{"key": "Legend"}` or another language. Keys: `key`, `colour1`, `colourN`, `perColour`, `total`, `legendTitle`, `page`, `pageOnly`, `part`, `rows`, `stitches`, `range`, `crossStitch`, `knitting`, `keyShort`, `size`, `stitchesInAll`, `mapCaption`, `overlap1`, `overlapN`, `knitRound`, `knitFlat`. Templates use `{slots}` such as `{n}` and `{total}`; see `scripts/lib/labels.mjs`. |
 | `$schema` | no | URL | | Lets editors check the file. |
 
 Any other field is an error.

@@ -4,13 +4,14 @@
 import { THEME_IDS } from '../themes/index.mjs';
 import { PAPER_IDS } from './papers.mjs';
 import { charCount } from './text.mjs';
+import { LABEL_KEYS } from './labels.mjs';
 import { isSymbol, STITCH_IDS } from './symbols.mjs';
 import { MODES, WORKING, MAX_SIDE, parseGrid, normHex, buildModel } from './pattern.mjs';
 
 export const LIMITS = { title: 120, kicker: 60, notes: 600, footer: 120, fabric: 60 };
 export const KEY_LIMITS = { name: 40, code: 12, entries: 48 };
 export const REQUIRED = ['title', 'grid', 'key'];
-export const FIELDS = ['$schema', 'title', 'kicker', 'mode', 'working', 'grid', 'key', 'fabric', 'notes', 'overlap', 'cell', 'footer', 'theme', 'paper', 'lang'];
+export const FIELDS = ['$schema', 'title', 'kicker', 'mode', 'working', 'grid', 'key', 'fabric', 'notes', 'overlap', 'cell', 'footer', 'theme', 'paper', 'lang', 'labels'];
 export const KEY_FIELDS = ['name', 'code', 'color', 'symbol', 'stitch', 'blank'];
 const LANG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 const show = (ch) => JSON.stringify(ch);
@@ -41,6 +42,16 @@ export function validate(doc) {
   if (typeof doc.theme === 'string' && !THEME_IDS.includes(doc.theme)) errors.push(`"theme" is "${doc.theme}"; use one of: ${THEME_IDS.join(', ')}`);
   if (typeof doc.paper === 'string' && !PAPER_IDS.includes(doc.paper)) errors.push(`"paper" is "${doc.paper}"; use one of: ${PAPER_IDS.join(', ')}`);
   if (typeof doc.lang === 'string' && !LANG.test(doc.lang)) errors.push(`"lang" is "${doc.lang}"; use a language tag such as "en", "pt-BR" or "ar"`);
+  if (doc.labels !== undefined) {
+    if (!doc.labels || typeof doc.labels !== 'object' || Array.isArray(doc.labels)) errors.push('"labels" must be an object of words, such as {"key": "Legend"}');
+    else {
+      for (const [k, v] of Object.entries(doc.labels)) {
+        if (!LABEL_KEYS.includes(k)) errors.push(`"labels.${k}" is not a known word (allowed: ${LABEL_KEYS.join(', ')})`);
+        else if (typeof v !== 'string') errors.push(`"labels.${k}" must be text`);
+        else if (charCount(v) > 300) errors.push(`"labels.${k}" has ${charCount(v)} characters; the limit is 300`);
+      }
+    }
+  }
   if (doc.overlap !== undefined && !(Number.isInteger(doc.overlap) && doc.overlap >= 0 && doc.overlap <= 10)) {
     errors.push('"overlap" must be a whole number from 0 to 10 (rows and columns repeated on the next page)');
   }

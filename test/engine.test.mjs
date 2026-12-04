@@ -12,6 +12,7 @@ import { planPattern, letters } from '../skills/stitchchart-md/scripts/lib/layou
 import { decodeImage, imageToDoc } from '../skills/stitchchart-md/scripts/lib/image.mjs';
 import { SYMBOL_IDS, STITCH_IDS } from '../skills/stitchchart-md/scripts/lib/symbols.mjs';
 import { textDir, langDir, esc } from '../skills/stitchchart-md/scripts/lib/text.mjs';
+import { LABELS, LABEL_KEYS } from '../skills/stitchchart-md/scripts/lib/labels.mjs';
 import { PAPERS, PAPER_IDS } from '../skills/stitchchart-md/scripts/lib/papers.mjs';
 import { THEMES, THEME_IDS } from '../skills/stitchchart-md/scripts/themes/index.mjs';
 
@@ -337,6 +338,28 @@ test('images: pixels become a valid pattern; colours merge; clear pixels become 
   const names = Object.values(doc.key).map((e) => e.name).filter(Boolean);
   assert.match(names.join(), /Red/);
   assert.match(names.join(), /Blue/);
+});
+
+test('engine labels follow lang, and labels overrides single words', () => {
+  const big = { ...base, grid: ('R.'.repeat(60) + '\n').repeat(60).trim(), lang: 'fr' };
+  const fr = renderChart(big);
+  assert.match(fr, /<h2 class="key-title">Légende<\/h2>/);
+  assert.match(fr, /Page 1 sur \d+/);
+  assert.doesNotMatch(fr, /Page \d+ of \d+/);
+  assert.match(renderChart({ ...base, lang: 'de' }), /<h2 class="key-title">Legende<\/h2>/);
+  assert.match(renderChart({ ...base, lang: 'pt-BR' }), /<h2 class="key-title">Legenda<\/h2>/);
+  assert.match(renderChart({ ...base, lang: 'ja' }), /<h2 class="key-title">凡例<\/h2>/);
+  assert.match(renderChart({ ...base, lang: 'es' }), /<h2 class="key-title">Leyenda<\/h2>/);
+  assert.match(renderChart({ ...base, lang: 'sv' }), /<h2 class="key-title">Key<\/h2>/, 'no table: English');
+  const own = renderChart({ ...base, lang: 'fr', labels: { key: 'Fils' } });
+  assert.match(own, /<h2 class="key-title">Fils<\/h2>/);
+  assert.match(own, /points par couleur/);
+  assert.match(renderChart({ ...base, labels: { key: '<b>x</b>' } }), /&lt;b&gt;x&lt;\/b&gt;/);
+  assert.match(validate({ ...base, labels: { nope: 'x' } }).errors.join(), /labels\.nope/);
+  assert.match(validate({ ...base, labels: { key: 3 } }).errors.join(), /labels\.key/);
+  assert.match(validate({ ...base, labels: [] }).errors.join(), /"labels"/);
+  assert.deepEqual(validate({ ...base, labels: { key: 'Legend' } }).errors, []);
+  for (const [lang, table] of Object.entries(LABELS)) assert.deepEqual(Object.keys(table), LABEL_KEYS, `${lang} has every word`);
 });
 
 test('right-to-left and non-Latin text', () => {
